@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Membuat website responsif di HP, tablet, dan desktop -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KopiKita | UMKM Kopi Lokal</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ==============================
+           VARIABLE WARNA
+        ============================== */
+        :root {
+            --primary: #8b5e3c;
+            --primary-dark: #5c3a24;
+            --secondary: #d6a76c;
+            --background: #fffaf4;
+            --surface: #ffffff;
+            --text: #2d2118;
+            --muted: #786b61;
+            --border: #eadfd4;
+        }
+
+        /* Warna ketika dark mode aktif */
+        body.dark-mode {
+            --background: #17120f;
+            --surface: #241c17;
+            --text: #f8eee5;
+            --muted: #c8b8aa;
+            --border: #44352c;
+        }
+
+        /* ==============================
+           STYLE DASAR
+        ============================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        h1, h2, h3 {
+            font-family: "Playfair Display", serif;
+        }
+
+        section {
+            padding: 90px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: 15px auto 40px;
+            color: var(--muted);
+        }
+
+        /* ==============================
+           NAVBAR
+        ============================== */
+        .navbar {
+            background: rgba(255, 250, 244, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dark-mode .navbar {
+            background: rgba(23, 18, 15, 0.95);
+        }
+
+        .navbar-brand {
+            color: var(--primary) !important;
+            font-family: "Playfair Display", serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .nav-link {
+            color: var(--text) !important;
+            font-weight: 600;
+            margin: 0 6px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--border);
+        }
+
+        .theme-button {
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ==============================
+           HERO
+        ============================== */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 130px;
+            background:
+                radial-gradient(circle at 80% 20%, rgba(214,167,108,.25), transparent 35%),
+                var(--background);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 9px 18px;
+            margin-bottom: 20px;
+            border-radius: 30px;
+            color: var(--primary);
+            background: rgba(139, 94, 60, 0.12);
+            font-weight: 700;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-text {
+            max-width: 600px;
+            margin: 25px 0;
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .btn-coffee {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn-coffee:hover {
+            background: var(--primary-dark);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 420px;
+        }
+
+        .coffee-circle {
+            width: min(360px, 80vw);
+            height: min(360px, 80vw);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 30px 80px rgba(91, 58, 36, 0.25);
+
+            /* Animasi CSS custom */
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .coffee-circle i {
+            font-size: 9rem;
+            color: white;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        /* ==============================
+           STATISTIK
+        ============================== */
+        #stats {
+            padding: 50px 0;
+            background: var(--primary);
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        /* ==============================
+           PRODUK
+        ============================== */
+        #products {
+            background: var(--surface);
+        }
+
+        .search-box {
+            max-width: 650px;
+            margin: 0 auto 45px;
+        }
+
+        .search-box input {
+            padding: 15px 20px;
+            color: var(--text);
+            background: var(--background);
+            border: 1px solid var(--border);
+        }
+
+        .search-box input:focus {
+            color: var(--text);
+            background: var(--background);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139,94,60,.15);
+        }
+
+        .search-box button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 25px;
+        }
+
+        .product-card {
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--background);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,.12);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .product-content {
+            padding: 22px;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: .85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .product-title {
+            margin: 8px 0;
+            font-family: "DM Sans", sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .product-price {
+            color: var(--primary);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        /* ==============================
+           LOADING & ERROR
+        ============================== */
+        #loading,
+        #errorMessage {
+            display: none;
+        }
+
+        .spinner-border {
+            color: var(--primary);
+            width: 3rem;
+            height: 3rem;
+        }
+
+        /* ==============================
+           TENTANG
+        ============================== */
+        .about-box {
+            padding: 40px;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            background: var(--surface);
+        }
+
+        .about-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-radius: 18px;
+            background: var(--primary);
+            color: white;
+            font-size: 1.7rem;
+        }
+
+        /* ==============================
+           TESTIMONIAL
+        ============================== */
+        #testimonial {
+            background: var(--surface);
+        }
+
+        .testimonial-card {
+            height: 100%;
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--background);
+        }
+
+        .stars {
+            color: #f5a623;
+        }
+
+        /* ==============================
+           CTA
+        ============================== */
+        .cta-box {
+            padding: 60px 30px;
+            text-align: center;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+        }
+
+        /* ==============================
+           FOOTER
+        ============================== */
+        footer {
+            padding: 40px 0;
+            background: #120e0b;
+            color: #ddd;
+        }
+
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--secondary);
+        }
+
+        /* ==============================
+           MODAL
+        ============================== */
+        .modal-content {
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        /* ==============================
+           INTERSECTION OBSERVER
+        ============================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 0.8s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==============================
+           RESPONSIVE
+        ============================== */
+        @media (max-width: 768px) {
+            section {
+                padding: 65px 0;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-visual {
+                margin-top: 50px;
+                min-height: 320px;
+            }
+
+            .coffee-circle {
+                width: 280px;
+                height: 280px;
+            }
+
+            .coffee-circle i {
+                font-size: 7rem;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .hero-title {
+                font-size: 2.7rem;
+            }
+
+            .coffee-circle {
+                width: 230px;
+                height: 230px;
+            }
+
+            .about-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ==========================================
+     NAVBAR RESPONSIF BOOTSTRAP
+========================================== -->
+<header>
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="#home">
+                <i class="fa-solid fa-mug-hot"></i>
+                KopiKita
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Beranda</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Produk</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Tentang</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonial">Testimoni</a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <button id="themeToggle"
+                                class="theme-button"
+                                title="Ganti tema">
+                            <i class="fa-solid fa-moon"></i>
+                        </button>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- ======================================
+         SECTION 1 - HERO
+    ======================================= -->
+    <section id="home">
+
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 reveal">
+
+                    <span class="hero-badge">
+                        ☕ UMKM Kopi Lokal Indonesia
+                    </span>
+
+                    <h1 class="hero-title">
+                        Nikmati Cerita dalam
+                        <span>Setiap Kopi.</span>
+                    </h1>
+
+                    <p class="hero-text">
+                        KopiKita menghadirkan pengalaman menikmati produk pilihan
+                        melalui website UMKM modern yang terhubung dengan Public API.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3">
+
+                        <a href="#products" class="btn-coffee">
+                            Jelajahi Produk
+                            <i class="fa-solid fa-arrow-down ms-2"></i>
+                        </a>
+
+                        <a href="#about"
+                           class="btn btn-outline-secondary px-4 py-3 rounded-3">
+                            Tentang Kami
+                        </a>
+
+                    </div>
+                </div>
+
+
+                <div class="col-lg-6">
+
+                    <div class="hero-visual reveal">
+
+                        <div class="coffee-circle">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         SECTION 2 - STATISTIK
+    ======================================= -->
+    <section id="stats">
+
+        <div class="container">
+
+            <h2 class="visually-hidden">
+                Statistik KopiKita
+            </h2>
+
+            <div class="row">
+
+                <div class="col-6 col-md-3 stat-item">
+                    <div class="stat-number">100%</div>
+                    <div>Produk API</div>
+                </div>
+
+                <div class="col-6 col-md-3 stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div>Akses Website</div>
+                </div>
+
+                <div class="col-6 col-md-3 stat-item">
+                    <div class="stat-number">3+</div>
+                    <div>Ukuran Layar</div>
+                </div>
+
+                <div class="col-6 col-md-3 stat-item">
+                    <div class="stat-number">1</div>
+                    <div>Public API</div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         SECTION 3 - PRODUK DARI PUBLIC API
+    ======================================= -->
+    <section id="products">
+
+        <div class="container">
+
+            <div class="text-center reveal">
+
+                <span class="hero-badge">
+                    Katalog Dinamis
+                </span>
+
+                <h2 class="section-title">
+                    Temukan Produk Pilihan
+                </h2>
+
+                <p class="section-description">
+                    Seluruh kartu produk pada bagian ini diambil secara langsung
+                    menggunakan Public API dan JavaScript Fetch API.
+                </p>
+
+            </div>
+
+
+            <!-- FITUR SEARCH -->
+            <div class="search-box reveal">
+
+                <form id="searchForm">
+
+                    <div class="input-group">
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            class="form-control"
+                            placeholder="Cari produk, contoh: phone..."
+                            autocomplete="off">
+
+                        <button type="submit">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            Cari
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- LOADING STATE -->
+            <div id="loading" class="text-center py-5">
+
+                <div class="spinner-border" role="status"></div>
+
+                <p class="mt-3">
+                    Sedang mengambil data dari API...
+                </p>
+
+            </div>
+
+
+            <!-- ERROR STATE -->
+            <div id="errorMessage"
+                 class="alert alert-danger text-center">
+            </div>
+
+
+            <!-- TEMPAT PRODUK DARI API -->
+            <div id="productContainer"
+                 class="row g-4">
+            </div>
+
+
+            <!-- LOAD MORE / PAGINATION -->
+            <div class="text-center mt-5">
+
+                <button id="loadMore"
+                        class="btn-coffee">
+                    Muat Lebih Banyak
+                    <i class="fa-solid fa-plus ms-2"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         SECTION 4 - TENTANG UMKM
+    ======================================= -->
+    <section id="about">
+
+        <div class="container">
+
+            <div class="text-center reveal">
+
+                <span class="hero-badge">
+                    Tentang UMKM
+                </span>
+
+                <h2 class="section-title">
+                    Teknologi Bertemu Usaha Lokal
+                </h2>
+
+                <p class="section-description">
+                    Website ini dibuat sebagai contoh digitalisasi UMKM dengan
+                    teknologi web modern dan integrasi Public API.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <div class="col-md-4 reveal">
+
+                    <article class="about-box h-100">
+
+                        <div class="about-icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+
+                        <h3>Teknologi Modern</h3>
+
+                        <p>
+                            Dibangun menggunakan HTML5, CSS3, JavaScript ES6+,
+                            jQuery, Bootstrap, Tailwind CSS, dan Public API.
+                        </p>
